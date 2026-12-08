@@ -10,3 +10,5 @@ dependencies:
   - scipy=1.18
   - scikit-learn=1.9
   - ipykernel=7.3
+  - plotly=7.2
+  - streamlit=1.68
