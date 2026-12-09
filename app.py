@@ -157,7 +157,6 @@ if not df_nat.empty:
 
     total_ocorrencias = df_nat["ocorrencias_total"].sum()
 
-    taxa_mediana = df_nat["taxa_100k_mediana"].median()
 
     analfabetismo_mediano = df_nat["taxa_analfabetismo"].median()
 
@@ -171,11 +170,6 @@ if not df_nat.empty:
     col2.metric(
         "Ocorrências registradas",
         f"{total_ocorrencias:,.0f}".replace(",", ".")
-    )
-
-    col3.metric(
-        "Taxa mediana por 100 mil",
-        f"{taxa_mediana:.2f}" if pd.notna(taxa_mediana) else "N/D"
     )
 
     col4.metric(
