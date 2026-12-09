@@ -227,4 +227,106 @@ Portanto, na análise realizada, as diferenças entre os grupos apareceram princ
 
 Esses resultados não permitem concluir que municípios grandes necessariamente apresentam maior criminalidade, nem que o analfabetismo explica as diferenças observadas. A análise utiliza medianas e precisa ser interpretada considerando a concentração de zeros na distribuição.
 
-**Visualização:** Gráfico de linhas com a mediana da taxa por ano, porte populacional e grupo de analfabetismo.
+## 4. Aplicação de Algoritmos de Machine Learning
+
+Foram utilizados dois algoritmos de aprendizado de máquina com objetivos diferentes: um modelo de regressão para estimar taxas criminais e um algoritmo de detecção de anomalias para identificar perfis municipais atípicos.
+
+### 4.1 HistGradientBoostingRegressor
+
+Foi utilizado o algoritmo HistGradientBoostingRegressor, da biblioteca Scikit-learn, para modelar a relação entre as características dos municípios e a taxa de ocorrências por 100 mil habitantes.
+
+**Variável-alvo:**
+
+- `log1p(taxa_100k):` transformação logarítmica da taxa criminal, utilizada para reduzir a influência de valores muito elevados.
+
+**Variáveis explicativas:**
+
+- `taxa_analfabetismo`;
+- `log_pop`;
+- `uf_norm`;
+- `natureza`;
+- `faixa_porte`.
+
+As variáveis categóricas foram tratadas com **OrdinalEncoder**, e o processamento foi organizado em um **Pipeline**.
+
+**Estratégia de validação:**
+
+Foi utilizado **GroupShuffleSplit**, separando os dados por código IBGE do município. Essa estratégia busca evitar que registros do mesmo município apareçam simultaneamente nos conjuntos de treinamento e teste.
+
+**Resultados da avaliação:**
+
+| Métrica | Resultado |
+| :--- | :--- |
+| R² na escala log1p | 0,4659 |
+| RMSE na escala log1p | 0,8950 |
+| MAE na escala original | 3,94 |
+| RMSE na escala original | 10,18 |
+
+O coeficiente de determinação de 0,4659 indica que o modelo conseguiu explicar aproximadamente 46,59% da variação observada na variável-alvo na escala logarítmica, considerando o conjunto de teste.
+
+O MAE de 3,94 representa o erro absoluto médio de previsão na escala original da taxa utilizada. Já o RMSE de 10,18 penaliza mais fortemente erros de maior magnitude.
+
+### 4.2 Importância das Variáveis por Permutação
+
+Foi aplicada a técnica permutation_importance para avaliar quanto o desempenho do modelo diminui quando os valores de uma variável são embaralhados.
+
+**Resultados:**
+
+| Variável | Importância média (queda de R²) | Desvio padrão |
+| :--- | :--- | :--- |
+| `natureza` | 0,816023 | 0,003779 |
+| `log_pop` | 0,145601 | 0,004096 |
+| `uf_norm` | 0,107474 | 0,002696 |
+| `taxa_analfabetismo` | 0,031323 | 0,002197 |
+| `faixa_porte` | 0,000040 | 0,000030 |
+
+A variável natureza apresentou a maior importância, indicando que a categoria da ocorrência tem grande influência na capacidade preditiva do modelo.
+
+Em seguida aparecem log_pop e uf_norm. A taxa de analfabetismo também contribuiu para as previsões, mas com importância menor.
+
+A variável faixa_porte apresentou contribuição praticamente nula nesta avaliação.
+
+Esses valores representam a importância das variáveis para o modelo treinado, e não a influência causal dessas características sobre a criminalidade.
+
+### 4.3 Isolation Forest
+
+Foi utilizado o algoritmo **IsolationForest**, configurado com `contamination=0.03`, para identificar observações municipais consideradas atípicas.
+
+Foram utilizadas características como:
+
+- Taxa total de ocorrências;
+- Taxa de analfabetismo;
+- População, em escala logarítmica.
+
+O algoritmo identificou perfis municipais que se diferenciam do padrão geral das observações analisadas.
+
+Entre os dez perfis classificados como mais atípicos na saída apresentada estão municípios como Floresta do Piauí (PI), Aroeiras do Itaim (PI), Mato Grosso (PB) e Massapê do Piauí (PI).
+
+Esses municípios apresentaram taxa total igual a zero na saída exibida, acompanhada de taxas de analfabetismo relativamente elevadas.
+
+A identificação como anomalia não significa necessariamente que exista criminalidade elevada ou alguma irregularidade. Significa apenas que a combinação das características utilizadas pelo algoritmo é incomum em relação ao conjunto analisado.
+
+## 5. Preparação dos Dados para o Dashboard Interativo
+
+Na etapa final, foram preparados arquivos consolidados para utilização em uma ferramenta de visualização.
+
+Foram salvos dois arquivos CSV no diretório outputs:
+
+- `df_final.csv:` base integrada final, contendo 61.072 linhas e 14 colunas.
+- `df_mun_natureza.csv:` base consolidada por município e natureza, contendo 61.072 linhas e 11 colunas na execução apresentada.
+
+Foram identificadas 11 naturezas na base:
+
+- FEMINICIDIO;
+- HOMICIDIO DOLOSO;
+- LESAO CORPORAL SEGUIDA DE MORTE;
+- MANDADO DE PRISAO CUMPRIDO;
+- MORTE NO TRANSITO OU EM DECORRENCIA DELE (EXCETO HOMICIDIO DOLOSO);
+- MORTES A ESCLARECER (SEM INDICIO DE CRIME);
+- MORTES NO TRANSITO;
+- ROUBO SEGUIDO DE MORTE (LATROCINIO);
+- SUICIDIO;
+- TENTATIVA DE FEMINICIDIO;
+- TENTATIVA DE HOMICIDIO.
+
+Os arquivos preparados permitem utilizar os dados em ferramentas de visualização, utilizar filtros e construir gráficos, tabelas e filtros.
