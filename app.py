@@ -212,8 +212,6 @@ col2.metric(
 
 col3.metric("Spearman (ρ)", f"{rho:.4f}" if pd.notna(rho) else "—")
 
-col4.metric("p-valor", f"{p_val:.4e}" if pd.notna(p_val) else "—")
-
 if len(df_valido) > 0 and n_zero_ou_neg > 0:
     st.info(
         f"Para **{natureza_sel}**, **{n_zero_ou_neg}** de **{len(df_valido)}** municípios têm taxa igual a 0 "
