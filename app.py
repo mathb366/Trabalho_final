@@ -172,7 +172,7 @@ if not df_nat.empty:
         f"{total_ocorrencias:,.0f}".replace(",", ".")
     )
 
-    col4.metric(
+    col3.metric(
         "Analfabetismo mediano",
         f"{analfabetismo_mediano:.2f}%"
         if pd.notna(analfabetismo_mediano) else "N/D"
@@ -199,7 +199,7 @@ col1, col2, col3, col4 = st.columns(4)
 
 col1.metric("Municípios analisados", f"{len(df_valido):,}".replace(",", "."))
 
-col3.metric("Spearman (ρ)", f"{rho:.4f}" if pd.notna(rho) else "—")
+col2.metric("Spearman (ρ)", f"{rho:.4f}" if pd.notna(rho) else "—")
 
 if len(df_valido) > 0 and n_zero_ou_neg > 0:
     st.info(
