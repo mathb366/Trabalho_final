@@ -199,11 +199,6 @@ col1, col2, col3, col4 = st.columns(4)
 
 col1.metric("Municípios analisados", f"{len(df_valido):,}".replace(",", "."))
 
-col2.metric(
-    "Mediana da taxa (100k)",
-    f"{df_valido[col_taxa_mun].median():.2f}" if len(df_valido) > 0 else "—",
-)
-
 col3.metric("Spearman (ρ)", f"{rho:.4f}" if pd.notna(rho) else "—")
 
 if len(df_valido) > 0 and n_zero_ou_neg > 0:
