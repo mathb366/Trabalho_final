@@ -172,17 +172,59 @@ Foi aplicado o teste de Mann-Whitney U para comparar as distribuições das taxa
 | Suicídio | 5,144739 | 2,411731 | 4.452.466,0 | 3,1849 × 10⁻²⁵ | Sim |
 | Tentativa de homicídio | 6,715466 | 10,032103 | 3.457.225,5 | 1,2791 × 10⁻¹¹ | Sim |
 | Morte no trânsito ou em decorrência dele (exceto homicídio doloso) | 6,202704 | 8,498343 | 3.583.584,0 | 4,2378 × 10⁻⁶ | Sim |
-| Mortes no trânsito | 0,000000 | 0,000000 | 4.021.147,0 | 1,9219 × 10⁻⁴ |  
-| Mortes a esclarecer (sem indício de crime) | 5.552 | -0,005118 | 0,7030 | Não |
+| Mortes no trânsito | 0,000000 | 0,000000 | 4.021.147,0 | 1,9219 × 10⁻⁴ | Sim |
+| Mortes a esclarecer (sem indício de crime) | 0,000000 | 0,000000 | 3.803.757,0 | 0,2885 | Não |
+
+**Resposta e interpretação:**
+
+O teste de Mann-Whitney indicou diferenças estatisticamente significativas entre os grupos em cinco das seis naturezas analisadas.
+
+Nos homicídios dolosos, tentativas de homicídio e mortes no trânsito ou em decorrência dele (exceto homicídio doloso), o grupo de municípios abaixo ou igual à mediana de analfabetismo apresentou medianas maiores.
+
+No suicídio, ocorreu o contrário: os municípios acima da mediana de analfabetismo apresentaram mediana maior.
+
+Para mortes no trânsito, os dois grupos apresentaram mediana igual a zero, embora o teste tenha indicado diferença estatisticamente significativa entre as distribuições. Isso pode ocorrer porque o teste considera a distribuição completa dos valores e não somente suas medianas.
+
+Já para mortes a esclarecer, não foi identificada diferença estatisticamente significativa (p = 0,2885).
+
+Assim, os resultados mostram que os grupos apresentam distribuições diferentes para a maioria das naturezas avaliadas, mas essas diferenças não seguem uma direção única.
+
+A interpretação deve ser cautelosa: a diferença estatística não demonstra que o nível de analfabetismo seja responsável pelas diferenças nas taxas. Também é necessário considerar possíveis problemas na população utilizada como denominador e na identificação dos dados educacionais.
+
+**Visualização:** Boxplot comparando as taxas entre os grupos de analfabetismo para a natureza com menor p-valor, conforme implementado no notebook.
 
 ---
 
-### Pergunta 3 (Dinâmica Temporal e Porte Populacional)
-*Como a evolução temporal das ocorrências criminais se comporta em municípios de diferentes portes populacionais e níveis de alfabetização ao longo da série histórica?*
+### Pergunta 3 (Comparação das Taxas por Porte Populacional e Grupo de Analfabetismo)
+*Como as taxas de ocorrências por 100 mil habitantes diferem entre municípios de pequeno, médio e grande porte, considerando os grupos acima e abaixo ou iguais à mediana de analfabetismo?*
 
-- **Evidências quantitativas:**
-  - **Período analisado:** `[preencher: ex. 2015 a 2025]`.
-  - **Comportamento por porte populacional:** `[preencher: destacar trajetórias e níveis de taxa/ocorrências entre portes populacionais ao longo dos anos]`.
-  - **Comportamento por nível de alfabetização:** `[preencher: comparar a evolução anual entre grupos de alfabetização e apontar pontos de inflexão relevantes na série]`.
-- **Interpretação:** `[preencher: sintetizar como porte populacional e condição educacional estrutural moldam diferentes trajetórias temporais ao longo da série histórica, sem atribuir causalidade direta sem controles adicionais.]`
-- **Visualização:** Séries temporais facetadas/agrupadas por porte populacional e nível de alfabetização (`fig_p3_serie_temporal.png`).
+Os municípios foram classificados em três faixas populacionais:
+
+- **Pequeno:** até 20 mil habitantes.
+- **Médio:** de 20 mil a 100 mil habitantes.
+- **Grande:** acima de 100 mil habitantes.
+
+Em seguida, foram calculadas as medianas das taxas para cada combinação de porte populacional e grupo de analfabetismo.
+
+**Evidências quantitativas — Mediana da taxa por 100 mil:**
+
+| Porte populacional | Grupo de analfabetismo | Mediana da taxa |
+| :--- | :--- | :--- |
+| Pequeno | Abaixo ou igual à mediana | 0,000000 |
+| Pequeno | Acima da mediana | 0,000000 |
+| Médio | Abaixo ou igual à mediana | 0,000000 |
+| Médio | Acima da mediana | 0,000000 |
+| Grande | Abaixo ou igual à mediana | 1,755587 |
+| Grande | Acima da mediana | 0,951366 |
+
+**Resposta e interpretação:**
+
+Os resultados mostram que, nos municípios de pequeno e médio porte, a mediana da taxa foi igual a zero nos dois grupos de analfabetismo.
+
+Nos municípios de grande porte, foram observadas medianas diferentes: 1,755587 para o grupo abaixo ou igual à mediana de analfabetismo e 0,951366 para o grupo acima da mediana.
+
+Portanto, na análise realizada, as diferenças entre os grupos apareceram principalmente nos municípios de grande porte. Nos municípios pequenos e médios, a mediana igual a zero indica que pelo menos metade das observações consideradas apresentou taxa nula.
+
+Esses resultados não permitem concluir que municípios grandes necessariamente apresentam maior criminalidade, nem que o analfabetismo explica as diferenças observadas. A análise utiliza medianas e precisa ser interpretada considerando a concentração de zeros na distribuição.
+
+**Visualização:** Gráfico de linhas com a mediana da taxa por ano, porte populacional e grupo de analfabetismo.
